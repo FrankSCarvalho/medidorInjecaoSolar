@@ -88,7 +88,9 @@ class appUI:
         pass
 
     def limpar(self):
-        pass
+        self.entry_data.delete(0, tk.END)
+        self.entry_consumo.delete(0, tk.END)
+        self.entry_injecao.delete(0, tk.END)
 
     def carregar_tabela(self):
         for item in self.tabela.get_children():
