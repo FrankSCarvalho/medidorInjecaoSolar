@@ -4,6 +4,7 @@ CAMINHO_BANCO = "medicoes.db"
 
 def abrir_banco():
     conexao = sqlite3.connect(CAMINHO_BANCO)
+    conexao.row_factory = sqlite3.Row
     conexao.execute("""
         CREATE TABLE IF NOT EXISTS medicoes (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -29,4 +30,10 @@ def inserir_dados(data, consumo, injecao):
     conexao.close()
 
 def listar_dados():
-    pass
+    conexao = abrir_banco()
+    cursor = conexao.execute(
+        "SELECT id, data, consumo, injecao, resultado FROM medicoes ORDER BY id"
+    )
+    dados = [dict(linha) for linha in cursor.fetchall()]
+    conexao.close()
+    return dados
