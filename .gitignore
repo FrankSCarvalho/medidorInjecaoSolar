@@ -210,3 +210,4 @@ __marimo__/
 db.json
 app.py
 app.ui
+*.db

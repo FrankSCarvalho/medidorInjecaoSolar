@@ -1,9 +1,19 @@
-from tinydb import TinyDB, Query
+import sqlite3
 
-CAMINHO_BANCO = "db.json"
+CAMINHO_BANCO = "medicoes.db"
 
 def abrir_banco():
-    return TinyDB(CAMINHO_BANCO, indent=4, ensure_ascii=False, encoding='utf-8')
+    conexao = sqlite3.connect(CAMINHO_BANCO)
+    conexao.execute("""
+        CREATE TABLE IF NOT EXISTS medicoes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            data TEXT NOT NULL,
+            consumo INTEGER NOT NULL,
+            insecao INTEGER NOT NULL,
+            resultado INTEGER NOT NULL
+        )
+    """)
+    return conexao
 
 def inserir_dados(data, consumo, injecao):
     db = abrir_banco()
