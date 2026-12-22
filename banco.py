@@ -16,17 +16,17 @@ def abrir_banco():
     return conexao
 
 def inserir_dados(data, consumo, injecao):
-    db = abrir_banco()
+    conexao = abrir_banco()
     consumo = int(consumo)
     injecao = int(injecao)
-    resultado = injecao-consumo
+    resultado = injecao - consumo
 
-    db.insert({'data': data, 'consumo': consumo, 'injecao': injecao, 'resultado': resultado})
-
-    db.close()
+    conexao.execute(
+        "INSERT INTO medicoes (data, consumo, injecao, resultado) VALUES (?,?,?,?)",
+        (data, consumo, injecao, resultado)
+    )
+    conexao.commit()
+    conexao.close()
 
 def listar_dados():
-    db = abrir_banco()
-    dados = db.all()
-    db.close()
-    return dados
+    pass
