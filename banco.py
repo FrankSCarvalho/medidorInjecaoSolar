@@ -9,7 +9,7 @@ def abrir_banco():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             data TEXT NOT NULL,
             consumo INTEGER NOT NULL,
-            insecao INTEGER NOT NULL,
+            injecao INTEGER NOT NULL,
             resultado INTEGER NOT NULL
         )
     """)
